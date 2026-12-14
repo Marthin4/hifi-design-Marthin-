@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TEA Shop</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--salmon:#ff8a75;--orange:#fdbb5b;--yellow:#ffe03d;--ink:#111;--bg:#fff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1b1b}}
+:root[data-theme="dark"]{--bg:#1b1b1b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);max-width:480px;margin-inline:auto}
+header{background:var(--salmon);display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-radius:0 0 24px 0}
+.logo{font-weight:900;font-size:28px;color:#ffb03b;letter-spacing:2px}
+.logo span{color:#2fa84f}
+.cart{background:none;border:0;font-size:34px;cursor:pointer}
+.bar{display:flex;gap:12px;align-items:center;padding:8px 12px;background:#fff}
+.menu{background:var(--yellow);border:0;width:48px;height:48px;font-size:28px;cursor:pointer}
+.search{flex:1;display:flex;border:2px solid #111;border-radius:20px;padding:4px 12px;background:#fff}
+.search input{flex:1;border:0;outline:0;font-size:16px;min-width:0;background:none}
+section{background:var(--orange);padding:18px 10px;text-align:center}
+section+section{border-top:3px dashed #111}
+h2{margin:0 0 14px;font-size:30px;font-weight:900}
+h2.big{font-size:44px}
+.row{display:flex;gap:6px;overflow-x:auto;justify-content:flex-start;padding:4px 6px 10px;scroll-snap-type:x mandatory}
+.b{flex:0 0 46px;scroll-snap-align:start;cursor:pointer;text-align:center;transition:transform .15s}
+.b:active{transform:scale(1.1)}
+.cap{width:14px;height:8px;margin:0 auto;background:#333;border-radius:3px 3px 0 0}
+.body{height:82px;border-radius:14px 14px 10px 10px;position:relative}
+.body i{position:absolute;left:0;right:0;top:32px;height:18px;background:#1e2a3a;color:#fff;font:900 9px/18px system-ui;font-style:normal}
+.big-b{width:90px;margin:8px auto}
+.big-b .cap{width:26px;height:16px}
+.big-b .body{height:150px;border-radius:26px 26px 14px 14px;background:linear-gradient(#b8763a,#6b3e1c)}
+.big-b .body i{top:55px;height:34px;font-size:20px;line-height:34px;background:#f5f0e8;color:#333;letter-spacing:2px}
+.drawer{position:fixed;left:-90px;top:30%;width:70px;background:#2ab0f5;border-radius:0 35px 35px 0;padding:14px 0;display:flex;flex-direction:column;gap:14px;align-items:center;transition:left .25s;z-index:5}
+.drawer.open{left:0}
+.drawer button{background:none;border:0;font-size:32px;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:20px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header><div class="logo">TEA<span>🍃</span></div><button class="cart" id="cart" aria-label="Cart">🛒 <small id="n">0</small></button></header>
+<div class="bar">
+  <button class="menu" id="menu" aria-label="Menu">☰</button>
+  <label class="search"><input placeholder="Search" aria-label="Search"><span>🔍</span></label>
+</div>
+<nav class="drawer" id="drawer"><button>🏠</button><button>🔔</button><button>👤</button><button>⚙️</button></nav>
+
+<section><h2 class="big">TEA-IT!</h2><div class="row" data-r></div></section>
+<section><h2>decaffeinated</h2><div class="row" data-r></div></section>
+<section><h2>WITHOUT HERBS</h2><div class="row" data-r></div></section>
+<section><h2 style="font-size:24px">JUST THE TEA PLEASE!</h2>
+  <div class="big-b b"><div class="cap"></div><div class="body"><i>TEA</i></div></div></section>
+<div class="toast" id="t">Added to cart</div>
+<script>
+var colors=["#d8222c","#7ac943","#e8e8e8","#d63384","#f7e35a","#f28c1c","#f7a8c0"],n=0;
+document.querySelectorAll("[data-r]").forEach(function(r){
+  colors.forEach(function(c){
+    var d=document.createElement("div");d.className="b";
+    d.innerHTML='<div class="cap"></div><div class="body" style="background:'+c+'"><i>TEA</i></div>';
+    r.appendChild(d);
+  });
+});
+document.addEventListener("click",function(e){
+  if(e.target.closest(".b")){n++;document.getElementById("n").textContent=n;var t=document.getElementById("t");t.classList.add("on");setTimeout(function(){t.classList.remove("on")},900)}
+});
+document.getElementById("menu").onclick=function(){document.getElementById("drawer").classList.toggle("open")};
+</script>
+</body>
+</html>
